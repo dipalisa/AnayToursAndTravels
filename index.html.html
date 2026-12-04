@@ -231,7 +231,7 @@ footer h6 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 18p
         <p>Swift, Ertiga, Dzire, Rumion, Innova & Tempo available for Airport Pickup, Mumbai Local, Mumbai Darshan, Outstation & Maharashtra Tours — 24/7 at best prices.</p>
         <div class="hero-btns">
           <a href="#booking" class="btn-primary-main"><i class="fas fa-car"></i> Book a Cab</a>
-          <a href="https://wa.me/919326447060" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+          <a href="https://wa.me/919326447060?text=Hello%20Anay%20Tours%20%26%20Travels!%20%F0%9F%91%8B%20I%20would%20like%20to%20enquire%20about%20your%20cab%20services." target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><div class="num">5000+</div><div class="lbl">Happy Trips</div></div>
@@ -252,7 +252,7 @@ footer h6 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 18p
                 <div style="font-weight:700;font-size:1rem;">Maruti Ertiga</div>
                 <div style="font-size:0.8rem;color:var(--text-light);">7 Seater · AC · GPS</div>
               </div>
-              <a href="https://wa.me/919326447060" class="btn-enquire">Book Now</a>
+              <a href="https://wa.me/919326447060?text=Hello%20Anay%20Tours%20%26%20Travels!%20%F0%9F%91%8B%20I%20would%20like%20to%20enquire%20about%20your%20cab%20services." class="btn-enquire">Book Now</a>
             </div>
           </div>
           <div class="floating-badge bottom-right">⭐ 4.9 Rated Service</div>
@@ -262,7 +262,7 @@ footer h6 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 18p
   </div>
 </section>
 
-<!-- BOOKING FORM -->
+<!-- BOOKING FORM
 <section class="booking-section py-5" id="booking">
   <div class="container">
     <div class="booking-card" data-aos="fade-up">
@@ -293,12 +293,101 @@ footer h6 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 18p
           <input type="time" class="form-control">
         </div>
         <div class="col-md-2 d-flex align-items-end">
-          <a href="https://wa.me/919326447060" class="btn-book-form text-center text-decoration-none" style="display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fab fa-whatsapp"></i> Book via WhatsApp</a>
+          <a href="https://wa.me/919326447060?text=Hello%20Anay%20Tours%20%26%20Travels!%20%F0%9F%91%8B%20I%20would%20like%20to%20enquire%20about%20your%20cab%20services." class="btn-book-form text-center text-decoration-none" style="display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fab fa-whatsapp"></i> Book via WhatsApp</a>
         </div>
       </div>
     </div>
   </div>
+</section> -->
+
+<!-- BOOKING FORM -->
+<section class="booking-section py-5" id="booking">
+  <div class="container">
+    <div class="booking-card" data-aos="fade-up">
+      <h3><span>Quick</span> Booking Form</h3>
+
+      <form id="bookingForm">
+        <div class="row g-3">
+
+          <div class="col-md-3">
+            <label class="form-label">Service Type</label>
+            <select class="form-select" id="serviceType" required>
+              <option value="Airport Pickup / Drop">Airport Pickup / Drop</option>
+              <option value="Mumbai Local">Mumbai Local</option>
+              <option value="Mumbai Darshan">Mumbai Darshan</option>
+              <option value="Outstation (All India)">Outstation (All India)</option>
+              <option value="Maharashtra Tour">Maharashtra Tour</option>
+              <option value="Hourly Rental">Hourly Rental</option>
+              <option value="Tempo / Carry / 407">Tempo / Carry / 407</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Pickup Location</label>
+            <input type="text" class="form-control"
+              id="pickupLocation"
+              placeholder="Vashi, Kharghar, Belapur..."
+              required>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Pickup Date</label>
+            <input type="date" class="form-control"
+              id="pickupDate" required>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Pickup Time</label>
+            <input type="time" class="form-control"
+              id="pickupTime" required>
+          </div>
+
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit"
+              class="btn-book-form text-center"
+              style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;cursor:pointer;">
+              <i class="fab fa-whatsapp"></i>
+              Book via WhatsApp
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
 </section>
+
+<!-- WHATSAPP BOOKING SCRIPT -->
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const service = document.getElementById("serviceType").value;
+  const pickup = document.getElementById("pickupLocation").value.trim();
+  const date = document.getElementById("pickupDate").value;
+  const time = document.getElementById("pickupTime").value;
+
+  const message = `Hello Anay Tours & Travels! 👋
+
+I would like to book a cab. Please find my booking details below:
+
+🚗 Service Type: ${service}
+📍 Pickup Location: ${pickup}
+📅 Pickup Date: ${date}
+⏰ Pickup Time: ${time}
+
+Please share the cab availability and fare details.
+
+Thank you!`;
+
+  const whatsappURL =
+    "https://wa.me/919326447060?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+</script>
+
+
 
 <!-- SERVICES -->
 <section class="services-section" id="services">
@@ -745,7 +834,7 @@ footer h6 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 18p
     <p>Call or WhatsApp us now for instant booking & best fares in Navi Mumbai</p>
     <div class="d-flex justify-content-center gap-3 flex-wrap">
       <a href="tel:+919326447060" class="btn-cta-white"><i class="fas fa-phone"></i> Call: +91 93264 47060</a>
-      <a href="https://wa.me/919326447060" target="_blank" class="btn-cta-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      <a href="https://wa.me/919326447060?text=Hello%20Anay%20Tours%20%26%20Travels!%20%F0%9F%91%8B%20I%20would%20like%20to%20enquire%20about%20your%20cab%20services." target="_blank" class="btn-cta-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
     </div>
   </div>
 </section>
@@ -805,9 +894,10 @@ footer h6 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 18p
 </footer>
 
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/919326447060" target="_blank" class="wa-float" title="WhatsApp Booking">
+<a href="https://wa.me/919326447060?text=Hello%20Anay%20Tours%20%26%20Travels!%20%F0%9F%91%8B%20I%20would%20like%20to%20enquire%20about%20your%20cab%20services." target="_blank" class="wa-float" title="WhatsApp Booking">
   <i class="fab fa-whatsapp"></i>
 </a>
+
 
 <!-- Schema Markup -->
 <script type="application/ld+json">
